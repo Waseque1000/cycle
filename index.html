@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrench &amp; Wheel — The Bicycle &amp; Motorcycle Maintenance Journal</title>
+  <meta name="description" content="Independent motorcycle maintenance and bicycle repair journal. Step-by-step workshop tutorials, checklists, ergonomics, and honest tool reviews.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C59233' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E">
+
+  <!-- Editorial Typography: Newsreader (Serif) + Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            ground: 'var(--bg)',
+            surface: 'var(--surface)',
+            'surface-alt': 'var(--surface-alt)',
+            ink: 'var(--ink)',
+            'ink-soft': 'var(--ink-soft)',
+            muted: 'var(--muted)',
+            accent: 'var(--accent)',
+            'accent-dark': 'var(--accent-dark)',
+            'accent-soft': 'var(--accent-soft)',
+            hairline: 'var(--border)',
+            'hairline-strong': 'var(--border-strong)',
+            'forest-dark': 'var(--dark-panel)',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          maxWidth: {
+            journal: '1220px',
+          },
+          borderRadius: {
+            editorial: '8px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS Tokens & Editorial Polish -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="bg-ground text-ink font-sans leading-relaxed antialiased transition-colors duration-200">
+  <!-- Reading Progress Bar (Article View) -->
+  <div id="reading-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-accent z-[1200] hidden transition-[width] duration-75"></div>
+
+  <!-- Editorial Utility Strip -->
+  <div class="bg-surface border-b border-hairline text-[0.78rem] text-muted py-[0.45rem]">
+    <div class="max-w-journal mx-auto px-5 flex items-center justify-between gap-4 flex-wrap">
+      <span><strong class="text-ink font-semibold">Issue No. 48</strong> · Motorcycle &amp; Bicycle Maintenance Journal</span>
+      <div class="flex items-center gap-4">
+        <a href="#checklist" id="open-checklist-top" class="text-ink font-medium underline underline-offset-[3px] hover:text-accent-dark transition-colors">Pre-Ride Checklist</a>
+        <a href="#page/affiliate-disclosure" data-route="page" data-page="affiliate-disclosure" class="text-ink font-medium underline underline-offset-[3px] hover:text-accent-dark transition-colors">Affiliate Disclosure</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Masthead -->
+  <header class="bg-surface border-b-2 border-ink sticky top-0 z-[1000]">
+    <div class="max-w-journal mx-auto px-5">
+      <!-- Top Brand Row -->
+      <div class="flex items-center justify-between py-[0.9rem] border-b border-hairline gap-4">
+        <a href="#home" data-route="home" class="font-serif text-[clamp(1.45rem,2.5vw,1.95rem)] font-bold tracking-[-0.02em] flex items-center gap-2.5 text-ink">
+          <i data-lucide="wrench" class="w-[22px] h-[22px] text-accent shrink-0"></i>
+          <div class="leading-tight">
+            Wrench &amp; Wheel
+            <span class="block font-sans text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">Motorcycle &amp; Cycling Maintenance</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2">
+          <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink inline-flex items-center justify-center hover:bg-surface-alt transition-colors" id="open-search-btn" aria-label="Search">
+            <i data-lucide="search" class="w-[17px] h-[17px]"></i>
+          </button>
+          <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink inline-flex items-center justify-center hover:bg-surface-alt transition-colors" id="theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon" class="w-[17px] h-[17px]" id="theme-icon"></i>
+          </button>
+          <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink md:hidden inline-flex items-center justify-center hover:bg-surface-alt transition-colors" id="open-mobile-btn" aria-label="Menu">
+            <i data-lucide="menu" class="w-[18px] h-[18px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Nav Row -->
+      <nav class="flex items-center justify-between h-12" aria-label="Primary Sections">
+        <ul class="hidden md:flex items-center gap-1 list-none m-0 p-0">
+          <li class="relative">
+            <a href="#home" class="nav-link inline-flex items-center gap-1 px-3.5 py-2 text-[0.88rem] font-medium text-ink rounded hover:bg-surface-alt transition-colors" data-route="home">Front Page</a>
+          </li>
+
+          <li class="relative group">
+            <a href="#motorcycle" class="nav-link inline-flex items-center gap-1 px-3.5 py-2 text-[0.88rem] font-medium text-ink rounded hover:bg-surface-alt transition-colors" data-route="motorcycle">
+              Motorcycle <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#motorcycle" data-route="motorcycle" data-cat="All">All Motorcycle Guides</a>
+              <a href="#motorcycle" data-route="motorcycle" data-cat="Motorcycle Maintenance">Motorcycle Maintenance</a>
+              <a href="#motorcycle" data-route="motorcycle" data-cat="Motorcycle Repair">Motorcycle Repair</a>
+              <a href="#motorcycle" data-route="motorcycle" data-cat="Motorcycle Troubleshooting">Troubleshooting</a>
+              <a href="#motorcycle" data-route="motorcycle" data-cat="Motorcycle Workshop">Workshop &amp; Ergonomics</a>
+            </div>
+          </li>
+
+          <li class="relative group">
+            <a href="#cycling" class="nav-link inline-flex items-center gap-1 px-3.5 py-2 text-[0.88rem] font-medium text-ink rounded hover:bg-surface-alt transition-colors" data-route="cycling">
+              Cycling <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#cycling" data-route="cycling" data-cat="All">All Bicycle Guides</a>
+              <a href="#cycling" data-route="cycling" data-cat="Bicycle Maintenance">Bicycle Maintenance</a>
+              <a href="#cycling" data-route="cycling" data-cat="Bicycle Repair">Bicycle Repair</a>
+              <a href="#cycling" data-route="cycling" data-cat="Road Bike">Road Bike</a>
+              <a href="#cycling" data-route="cycling" data-cat="Mountain Bike">Mountain Bike</a>
+              <a href="#cycling" data-route="cycling" data-cat="E-Bike Maintenance">E-Bike Maintenance</a>
+            </div>
+          </li>
+
+          <li class="relative group">
+            <a href="#tools" class="nav-link inline-flex items-center gap-1 px-3.5 py-2 text-[0.88rem] font-medium text-ink rounded hover:bg-surface-alt transition-colors" data-route="tools">
+              Tools &amp; Gear <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="#tools" data-route="tools" data-toolfilter="All">All Equipment Guides</a>
+              <a href="#tools" data-route="tools" data-toolfilter="motorcycle">Motorcycle Maintenance Tools</a>
+              <a href="#tools" data-route="tools" data-toolfilter="bicycle">Bicycle Repair Tools</a>
+            </div>
+          </li>
+
+          <li class="relative">
+            <a href="#article/bicycle-maintenance-checklist-beginners" class="nav-link inline-flex items-center gap-1 px-3.5 py-2 text-[0.88rem] font-medium text-ink rounded hover:bg-surface-alt transition-colors" data-route="article" data-slug="bicycle-maintenance-checklist-beginners">Beginner's Guide</a>
+          </li>
+        </ul>
+        <span class="text-[0.78rem] text-muted">OEM-First Workshop Standards</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="fixed inset-0 z-[1100] bg-black/50 hidden" id="mobile-drawer">
+    <div class="absolute top-0 right-0 w-[min(320px,86vw)] h-full bg-surface p-5 overflow-y-auto flex flex-col gap-3 shadow-2xl">
+      <div class="flex justify-between items-center pb-2 border-b border-hairline">
+        <strong class="font-serif text-[1.2rem] text-ink">Wrench &amp; Wheel</strong>
+        <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink inline-flex items-center justify-center hover:bg-surface-alt" id="close-mobile-btn" aria-label="Close">
+          <i data-lucide="x" class="w-[17px] h-[17px]"></i>
+        </button>
+      </div>
+      <a href="#home" data-route="home" class="py-2 border-b border-hairline font-semibold text-ink hover:text-accent-dark">Front Page</a>
+      <a href="#motorcycle" data-route="motorcycle" data-cat="All" class="py-2 border-b border-hairline font-semibold text-ink hover:text-accent-dark">Motorcycle Guides (/motorcycle/)</a>
+      <a href="#cycling" data-route="cycling" data-cat="All" class="py-2 border-b border-hairline font-semibold text-ink hover:text-accent-dark">Bicycle Guides (/cycling/)</a>
+      <a href="#tools" data-route="tools" data-toolfilter="All" class="py-2 border-b border-hairline font-semibold text-ink hover:text-accent-dark">Tools &amp; Equipment</a>
+      <a href="#article/bicycle-maintenance-checklist-beginners" data-route="article" data-slug="bicycle-maintenance-checklist-beginners" class="py-2 border-b border-hairline font-semibold text-ink hover:text-accent-dark">Beginner's Guide</a>
+      <button class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-[0.88rem] font-semibold bg-accent text-[#17231F] hover:brightness-95 transition" id="mobile-cl-btn">
+        Pre-Ride Checklist
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Application Root -->
+  <main id="app-root"></main>
+
+  <!-- Dark Editorial Footer -->
+  <footer class="bg-forest-dark text-[#D5DDD7] pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-journal mx-auto px-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr] gap-8 pb-8 border-b border-white/15">
+        <div>
+          <div class="font-serif text-[1.35rem] font-bold text-white mb-2.5">Wrench &amp; Wheel</div>
+          <p class="text-[0.85rem] text-[#B4C0B9] leading-relaxed">Independent motorcycle and bicycle maintenance journalism. Verify all torque, fluid, and pressure specs in your OEM manual.</p>
+        </div>
+
+        <div>
+          <h4 class="font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-white mb-3">Departments</h4>
+          <ul class="list-none m-0 p-0 flex flex-col gap-2 text-[0.86rem]">
+            <li><a href="#motorcycle" data-route="motorcycle" class="text-[#B4C0B9] hover:text-accent transition-colors">Motorcycle (/motorcycle/)</a></li>
+            <li><a href="#cycling" data-route="cycling" class="text-[#B4C0B9] hover:text-accent transition-colors">Cycling (/cycling/)</a></li>
+            <li><a href="#tools" data-route="tools" class="text-[#B4C0B9] hover:text-accent transition-colors">Tools &amp; Equipment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-white mb-3">Publication</h4>
+          <ul class="list-none m-0 p-0 flex flex-col gap-2 text-[0.86rem]">
+            <li><a href="#page/about" data-route="page" data-page="about" class="text-[#B4C0B9] hover:text-accent transition-colors">About Us</a></li>
+            <li><a href="#page/contact" data-route="page" data-page="contact" class="text-[#B4C0B9] hover:text-accent transition-colors">Contact</a></li>
+            <li><a href="#page/editorial-policy" data-route="page" data-page="editorial-policy" class="text-[#B4C0B9] hover:text-accent transition-colors">Editorial Policy</a></li>
+            <li><a href="#page/review-policy" data-route="page" data-page="review-policy" class="text-[#B4C0B9] hover:text-accent transition-colors">Review Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-white mb-3">Legal</h4>
+          <ul class="list-none m-0 p-0 flex flex-col gap-2 text-[0.86rem]">
+            <li><a href="#page/affiliate-disclosure" data-route="page" data-page="affiliate-disclosure" class="text-[#B4C0B9] hover:text-accent transition-colors">Affiliate Disclosure</a></li>
+            <li><a href="#page/privacy" data-route="page" data-page="privacy" class="text-[#B4C0B9] hover:text-accent transition-colors">Privacy Policy</a></li>
+            <li><a href="#page/terms" data-route="page" data-page="terms" class="text-[#B4C0B9] hover:text-accent transition-colors">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-white mb-3">Newsletter</h4>
+          <form id="footer-nl-form" novalidate class="flex flex-col gap-2">
+            <input type="email" id="footer-nl-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-md border border-white/20 bg-white/10 text-white placeholder:text-white/50 text-[0.88rem] focus:outline-none focus:border-accent">
+            <button type="submit" class="inline-flex items-center justify-center px-3.5 py-2 rounded-md text-[0.82rem] font-semibold bg-accent text-[#17231F] hover:brightness-95 transition">Subscribe (Demo)</button>
+            <div class="text-[0.82rem] min-h-[1.2em]" id="footer-nl-msg"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-5 text-[0.78rem] text-[#93A099] flex justify-between flex-wrap gap-3">
+        <span>© 2026 Wrench &amp; Wheel Journal.</span>
+        <span>Editorial Blog Prototype · Demo Affiliate &amp; Newsletter States</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to top" class="fixed right-5 bottom-5 w-10 h-10 rounded-full bg-forest-dark text-accent border border-white/20 hidden items-center justify-center z-[950] shadow-lg hover:scale-105 transition">
+    <i data-lucide="arrow-up" class="w-[17px] h-[17px]"></i>
+  </button>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop fixed inset-0 bg-[#0F1714]/60 z-[1300] px-4 py-8 overflow-y-auto hidden items-start justify-center" id="search-modal">
+    <div class="w-full max-w-[680px] bg-surface border border-hairline rounded-editorial p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-serif text-[1.22rem] font-semibold m-0 text-ink">Search Journal Archive</h3>
+        <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink inline-flex items-center justify-center hover:bg-surface-alt" id="close-search-btn" aria-label="Close search">
+          <i data-lucide="x" class="w-[17px] h-[17px]"></i>
+        </button>
+      </div>
+      <input type="search" id="search-input" placeholder="Search chain, oil change, flat tire, torque wrench..." class="w-full px-3.5 py-2.5 rounded-md border border-hairline-strong bg-ground text-ink text-[0.9rem] focus:outline-none focus:border-ink">
+      <div id="search-results" class="mt-4 max-h-[360px] overflow-y-auto flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Pre-Ride Checklist Modal -->
+  <div class="modal-backdrop fixed inset-0 bg-[#0F1714]/60 z-[1300] px-4 py-8 overflow-y-auto hidden items-start justify-center" id="checklist-modal">
+    <div class="w-full max-w-[680px] bg-surface border border-hairline rounded-editorial p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-serif text-[1.22rem] font-semibold m-0 text-ink">Pre-Ride Maintenance Checklist</h3>
+        <button class="w-9 h-9 rounded-md border border-hairline bg-surface text-ink inline-flex items-center justify-center hover:bg-surface-alt" id="close-checklist-btn" aria-label="Close checklist">
+          <i data-lucide="x" class="w-[17px] h-[17px]"></i>
+        </button>
+      </div>
+      <div class="inline-flex border border-hairline rounded-md p-[3px] bg-surface mb-4">
+        <button class="cl-tab-btn active px-4 py-1.5 rounded text-[0.85rem] font-semibold transition-colors" data-cl-tab="moto">Motorcycle</button>
+        <button class="cl-tab-btn px-4 py-1.5 rounded text-[0.85rem] font-semibold transition-colors" data-cl-tab="bike">Bicycle</button>
+      </div>
+      <div id="checklist-items" class="flex flex-col gap-2 mb-4"></div>
+      <button class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-[0.82rem] font-semibold bg-ink text-ground hover:opacity-90 transition" id="cl-open-full">Read Full Checklist Guide</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

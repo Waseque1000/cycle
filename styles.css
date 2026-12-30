@@ -1,0 +1,150 @@
+/* Editorial Design Tokens (Light & Dark Themes) */
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F2F0EA;
+  --ink: #17231F;
+  --ink-soft: #24362F;
+  --muted: #666F6A;
+  --accent: #C59233;
+  --accent-dark: #9E711E;
+  --accent-soft: rgba(197, 146, 51, 0.12);
+  --border: #E2DFD7;
+  --border-strong: #C9C4B8;
+  --dark-panel: #17231F;
+}
+
+[data-theme="dark"] {
+  --bg: #111916;
+  --surface: #17231F;
+  --surface-alt: #1E2C27;
+  --ink: #F2F1EC;
+  --ink-soft: #DCE2DD;
+  --muted: #9BA59F;
+  --accent: #D6A64F;
+  --accent-dark: #E2BA70;
+  --accent-soft: rgba(214, 166, 79, 0.14);
+  --border: #293933;
+  --border-strong: #3A5047;
+  --dark-panel: #0C1210;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Active nav state */
+.nav-link.active {
+  background: var(--surface-alt);
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+/* Desktop hover dropdowns */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: all 0.18s ease;
+  z-index: 1050;
+}
+
+.group:hover .dropdown-menu,
+.group:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-menu a:hover {
+  background: var(--surface-alt);
+}
+
+/* Segmented tabs */
+.tab-btn,
+.cl-tab-btn {
+  color: var(--muted);
+  background: transparent;
+}
+
+.tab-btn.active,
+.cl-tab-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Filter pills */
+.pill-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Modal & drawer open states */
+.modal-backdrop.open {
+  display: flex;
+}
+
+#mobile-drawer.open {
+  display: block;
+}
+
+#back-to-top.show {
+  display: flex;
+}
+
+/* Article TOC active link */
+.toc-list a.active,
+.toc-list a:hover {
+  color: var(--ink);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* FAQ accordion */
+.faq-item .faq-a {
+  display: none;
+}
+
+.faq-item.open .faq-a {
+  display: block;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Article prose lists */
+.article-prose ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.article-prose ol {
+  list-style: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.45rem;
+}
